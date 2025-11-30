@@ -1,0 +1,135 @@
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 300px;
+  max-width: 400px;
+  animation: slideIn 0.3s ease-out;
+  pointer-events: all;
+  border-left: 4px solid;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+.toast.removing {
+  animation: slideOut 0.3s ease-out;
+}
+
+.toast-success {
+  border-left-color: #2ECC71;
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), white);
+}
+
+.toast-error {
+  border-left-color: #E74C3C;
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), white);
+}
+
+.toast-warning {
+  border-left-color: #F39C12;
+  background: linear-gradient(135deg, rgba(243, 156, 18, 0.1), white);
+}
+
+.toast-info {
+  border-left-color: #3498DB;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), white);
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.toast-icon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.toast-success .toast-icon {
+  color: #2ECC71;
+}
+
+.toast-error .toast-icon {
+  color: #E74C3C;
+}
+
+.toast-warning .toast-icon {
+  color: #F39C12;
+}
+
+.toast-info .toast-icon {
+  color: #3498DB;
+}
+
+.toast-message {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.toast-close:hover {
+  color: #333;
+}
+
+@media (max-width: 480px) {
+  .toast-container {
+    left: 10px;
+    right: 10px;
+  }
+
+  .toast {
+    min-width: auto;
+    width: 100%;
+  }
+}
